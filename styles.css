@@ -1,0 +1,152 @@
+body {
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 20px;
+}
+
+h1 {
+  margin-bottom: 15px;
+}
+
+.controls,
+.presets {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.controls label,
+.presets label {
+  font-weight: bold;
+}
+
+input[type="range"] {
+  width: 120px;
+}
+
+#harmonicsContainer {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  user-select: none;
+}
+
+.harmonic {
+  background: #222;
+  padding: 15px;
+  border-radius: 10px;
+  width: 160px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.harmonic label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.harmonic input[type="range"],
+.harmonic select {
+  width: 100%;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.harmonic input[type="checkbox"] {
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+/* Piano */
+.piano {
+  position: relative;
+  width: 450px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+/* Teclas blancas */
+.white-keys {
+  display: flex;
+  border: 2px solid #333;
+  border-radius: 6px;
+  background: #eee;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.key.white {
+  position: relative;
+  width: 60px;
+  height: 240px;
+  margin: 0 1px;
+  background: linear-gradient(to bottom, #fff, #ccc);
+  border: 1.5px solid #999;
+  border-radius: 0 0 6px 6px;
+  box-shadow:
+    inset 0 5px 15px rgba(255,255,255,0.8),
+    0 4px 6px rgba(0,0,0,0.15);
+  cursor: pointer;
+  outline: none;
+  transition: background 0.15s ease;
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+  user-select: none;
+}
+
+.key.white:active,
+.key.white.playing {
+  background: #c8ffc8;
+  box-shadow:
+    inset 0 3px 8px rgba(180,255,180,0.9),
+    0 1px 3px rgba(0,0,0,0.2);
+  transform: translateY(3px);
+}
+
+/* Teclas negras */
+.black-keys {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 150px;
+  width: 450px;
+  pointer-events: none; 
+  z-index: 2;
+}
+
+.key.black {
+  pointer-events: auto;
+  position: absolute;
+  width: 38px;
+  height: 140px;
+  background: linear-gradient(to bottom, #111, #333);
+  border-radius: 0 0 6px 6px;
+  border: 1px solid #222;
+  box-shadow:
+    inset 0 3px 6px rgba(0,0,0,0.7),
+    0 5px 8px rgba(0,0,0,0.7);
+  cursor: pointer;
+  outline: none;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+
+.key.black:active,
+.key.black.playing {
+  background: #4caf50;
+  box-shadow:
+    inset 0 3px 10px rgba(70,220,70,0.9),
+    0 3px 7px rgba(0,0,0,0.6);
+  transform: translateY(3px);
+}
